@@ -40,17 +40,25 @@ test('Periodic table contains all 118 unique IUPAC elements without grid collisi
   }
 });
 
-test('Released Gemini 4 models match Hydrogen (1), Carbon (6), Neon (10), and Argon (18)', () => {
+test('Released Gemini element models match Hydrogen (1), Helium (2), Carbon (6), Neon (10), and Argon (18)', () => {
   const released = DATA.ELEMENTS.filter((e) => e.released);
-  assert.equal(released.length, 4);
+  assert.equal(released.length, 5);
   assert.deepEqual(
     released.map((e) => e.symbol),
-    ['H', 'C', 'Ne', 'Ar']
+    ['H', 'He', 'C', 'Ne', 'Ar']
   );
 
   assert.equal(DATA.ELEMENTS_BY_SYMBOL.H.model.fullName, 'Gemini 4 Hydrogen');
   assert.equal(DATA.ELEMENTS_BY_SYMBOL.H.model.tagline, 'Everyday help');
   assert.equal(DATA.ELEMENTS_BY_SYMBOL.H.model.antigravityModelIds.XHigh, 'gemini-4-hydrogen-xhigh');
+
+  assert.equal(DATA.ELEMENTS_BY_SYMBOL.He.model.fullName, 'Gemini Helium');
+  assert.equal(DATA.ELEMENTS_BY_SYMBOL.He.model.tagline, 'Fast & efficient workhorse');
+  assert.equal(DATA.ELEMENTS_BY_SYMBOL.He.model.theme, 'gold');
+  assert.equal(DATA.ELEMENTS_BY_SYMBOL.He.model.antigravityModelIds.Low, 'gemini-helium-low');
+  assert.equal(DATA.ELEMENTS_BY_SYMBOL.He.model.antigravityModelIds.Medium, 'gemini-helium-medium');
+  assert.equal(DATA.ELEMENTS_BY_SYMBOL.He.model.antigravityModelIds.High, 'gemini-helium-high');
+  assert.equal(DATA.ELEMENTS_BY_SYMBOL.He.model.antigravityModelIds.XHigh, 'gemini-helium-xhigh');
 
   assert.equal(DATA.ELEMENTS_BY_SYMBOL.C.model.fullName, 'Gemini 4 Carbon');
   assert.equal(DATA.ELEMENTS_BY_SYMBOL.C.model.tagline, 'Most complex work');
@@ -71,6 +79,14 @@ test('Released Gemini 4 models match Hydrogen (1), Carbon (6), Neon (10), and Ar
   assert.ok(
     DATA.DEFAULT_OTHER_MODELS_ANTIGRAVITY.some((m) => m.id === 'gemini-pro-orchestrator-neon'),
     'Antigravity footer should include Orchestrator (Neon)'
+  );
+  assert.ok(
+    DATA.DEFAULT_OTHER_MODELS_ANTIGRAVITY.some((m) => m.id === 'gemini-pro-orchestrator'),
+    'Antigravity footer should include Orchestrator (Carbon)'
+  );
+  assert.ok(
+    !DATA.DEFAULT_OTHER_MODELS_ANTIGRAVITY.some((m) => /gpt-oss/i.test(m.id)),
+    'Antigravity footer should not include deprecated GPT-OSS'
   );
 });
 

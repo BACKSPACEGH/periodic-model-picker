@@ -287,6 +287,7 @@
       // Theme helper for elements
       function getModelTheme(sym) {
         if (sym === 'H') return { accent: '#4f92ff', bg: '#1c3352', pillBg: '#eff6ff', pillBorder: '#93c5fd', pillText: '#1d4ed8', dot: '#3b82f6', title: 'Gemini 4 Hydrogen', sub: 'Everyday help · 日常全能秒回' };
+        if (sym === 'He') return { accent: '#facc15', bg: '#3e3314', pillBg: '#fefce8', pillBorder: '#fde047', pillText: '#a16207', dot: '#eab308', title: 'Gemini Helium', sub: 'Fast & efficient workhorse · 高速高效全能主力' };
         if (sym === 'C') return { accent: '#a86af9', bg: '#332249', pillBg: '#f5f3ff', pillBorder: '#c4b5fd', pillText: '#6d28d9', dot: '#8b5cf6', title: 'Gemini 4 Carbon', sub: 'Most complex work · 深度复杂推理' };
         if (sym === 'Ar') return { accent: '#2dd4bf', bg: '#163b39', pillBg: '#f0fdfa', pillBorder: '#5eead4', pillText: '#0f766e', dot: '#14b8a6', title: 'Gemini 4 Argon', sub: 'Code and analysis · 代码与严谨分析' };
         const el = BY_SYM[sym] || { name: sym, nameZh: '', z: 0 };
@@ -488,7 +489,6 @@
           { id: 'orchestrator', label: 'Orchestrator' },
           { id: 'claude-sonnet', label: 'Claude Sonnet 4.6' },
           { id: 'claude-opus', label: 'Claude Opus 4.6' },
-          { id: 'gpt-oss', label: 'GPT-OSS 120B' },
         ];
         const chipRects = {};
         let cx = x + padX + 122;
@@ -1215,7 +1215,7 @@
           '06',
           '全系同堂',
           ['经典与多模，', '同台待命。'],
-          ['底部常驻 3.1 Pro、3.8 Flash、Orchestrator，', '以及 Claude 4.6 与 GPT-OSS，一键无缝切换。'],
+          ['底部常驻 3.1 Pro、3.8 Flash、Orchestrator，', '以及 Orchestrator 与 Claude 5.5，一键无缝切换。'],
           localSec * 1.8
         );
 

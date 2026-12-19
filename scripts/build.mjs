@@ -38,9 +38,9 @@ const contentCode = readFileSync(join(EXT, 'content.js'), 'utf8');
 const userscriptHeader = `// ==UserScript==
 // @name         Gemini Model Periodic Table
 // @namespace    https://github.com/BACKSPACEGH/periodic-model-picker
-// @version      1.1.0
+// @version      1.2.0
 // @author       Meow
-// @description  Select Gemini 4 models (Hydrogen, Carbon, Neon, Argon + Thinking levels) on an interactive 118-element Periodic Table!
+// @description  Select Gemini element models (Hydrogen, Helium, Carbon, Neon, Argon + Thinking levels) on an interactive 118-element Periodic Table!
 // @match        https://gemini.google.com/*
 // @downloadURL  https://raw.githubusercontent.com/BACKSPACEGH/periodic-model-picker/main/userscript/gemini-periodic-table.user.js
 // @updateURL    https://raw.githubusercontent.com/BACKSPACEGH/periodic-model-picker/main/userscript/gemini-periodic-table.user.js

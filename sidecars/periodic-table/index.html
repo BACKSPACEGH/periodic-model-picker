@@ -115,6 +115,10 @@
       border-color: rgba(251, 146, 60, 0.45);
       background: rgba(70, 36, 27, 0.72);
     }
+    .ag-model-pill[data-theme="gold"] {
+      border-color: rgba(250, 204, 21, 0.45);
+      background: rgba(62, 51, 20, 0.72);
+    }
     .ag-coming-dot {
       width: 6.5px;
       height: 6.5px;
@@ -376,7 +380,7 @@
         initialState: savedPrefs || {
           selectedType: 'element',
           selectedSymbol: 'C',
-          thinkingBySymbol: { H: 'Medium', C: 'High', Ne: 'High', Ar: 'High' },
+          thinkingBySymbol: { H: 'Medium', He: 'High', C: 'High', Ne: 'High', Ar: 'High' },
         },
         onSelect: (sel) => {
           syncPillUI(sel);

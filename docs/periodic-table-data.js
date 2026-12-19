@@ -179,6 +179,36 @@
       // Keywords used on gemini.google.com to match the closest available native model option
       geminiWebMatchers: ['hydrogen', 'flash', 'fast', 'everyday', '快速', '日常'],
     },
+    He: {
+      z: 2,
+      symbol: 'He',
+      elementName: 'Helium',
+      fullName: 'Gemini Helium',
+      tagline: 'Fast & efficient workhorse',
+      taglineZh: '高速高效全能主力',
+      theme: 'gold',
+      colors: {
+        tileBg: '#3e3314',
+        tileBgHover: '#4f411a',
+        tileBorder: '#facc15',
+        tileText: '#fefce8',
+        tileNumber: '#fde047',
+        dot: '#fef08a',
+        pillActiveBg: '#524318',
+        pillActiveBorder: '#facc15',
+        pillActiveText: '#fef9c3',
+      },
+      defaultThinking: 'High',
+      thinkingLevels: ['Low', 'Medium', 'High'],
+      antigravityThinkingLevels: ['Low', 'Medium', 'High', 'XHigh'],
+      antigravityModelIds: {
+        Low: 'gemini-helium-low',
+        Medium: 'gemini-helium-medium',
+        High: 'gemini-helium-high',
+        XHigh: 'gemini-helium-xhigh',
+      },
+      geminiWebMatchers: ['helium', 'fast', 'flash', 'efficient', '快速', '高效'],
+    },
     C: {
       z: 6,
       symbol: 'C',
@@ -278,12 +308,9 @@
   // Bottom-left Other models available in Antigravity
   const DEFAULT_OTHER_MODELS_ANTIGRAVITY = [
     { id: 'gemini-pro-orchestrator-neon', label: 'Orchestrator (Ne)' },
-    { id: 'gemini-pro-orchestrator-g1-pro', label: 'Orchestrator (Ar)' },
-    { id: 'gemini-3.8-flash-high', label: '3.8 Flash (High)' },
-    { id: 'gemini-3.8-flash-medium', label: '3.8 Flash (Med)' },
+    { id: 'gemini-pro-orchestrator', label: 'Orchestrator (C)' },
     { id: 'claude-sonnet-5-5-medium', label: 'Claude Sonnet 5.5' },
     { id: 'claude-opus-5-5-medium', label: 'Claude Opus 5.5' },
-    { id: 'gpt-oss-120b-medium', label: 'GPT-OSS 120B' },
   ];
 
   const ELEMENTS = RAW_ELEMENTS.map(([z, symbol, name, nameZh, row, col]) => {

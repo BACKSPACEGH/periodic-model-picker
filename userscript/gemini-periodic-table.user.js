@@ -1,9 +1,9 @@
 // ==UserScript==
 // @name         Gemini Model Periodic Table
 // @namespace    https://github.com/BACKSPACEGH/periodic-model-picker
-// @version      1.1.0
+// @version      1.2.0
 // @author       Meow
-// @description  Select Gemini 4 models (Hydrogen, Carbon, Neon, Argon + Thinking levels) on an interactive 118-element Periodic Table!
+// @description  Select Gemini element models (Hydrogen, Helium, Carbon, Neon, Argon + Thinking levels) on an interactive 118-element Periodic Table!
 // @match        https://gemini.google.com/*
 // @downloadURL  https://raw.githubusercontent.com/BACKSPACEGH/periodic-model-picker/main/userscript/gemini-periodic-table.user.js
 // @updateURL    https://raw.githubusercontent.com/BACKSPACEGH/periodic-model-picker/main/userscript/gemini-periodic-table.user.js
@@ -192,6 +192,36 @@
       // Keywords used on gemini.google.com to match the closest available native model option
       geminiWebMatchers: ['hydrogen', 'flash', 'fast', 'everyday', '快速', '日常'],
     },
+    He: {
+      z: 2,
+      symbol: 'He',
+      elementName: 'Helium',
+      fullName: 'Gemini Helium',
+      tagline: 'Fast & efficient workhorse',
+      taglineZh: '高速高效全能主力',
+      theme: 'gold',
+      colors: {
+        tileBg: '#3e3314',
+        tileBgHover: '#4f411a',
+        tileBorder: '#facc15',
+        tileText: '#fefce8',
+        tileNumber: '#fde047',
+        dot: '#fef08a',
+        pillActiveBg: '#524318',
+        pillActiveBorder: '#facc15',
+        pillActiveText: '#fef9c3',
+      },
+      defaultThinking: 'High',
+      thinkingLevels: ['Low', 'Medium', 'High'],
+      antigravityThinkingLevels: ['Low', 'Medium', 'High', 'XHigh'],
+      antigravityModelIds: {
+        Low: 'gemini-helium-low',
+        Medium: 'gemini-helium-medium',
+        High: 'gemini-helium-high',
+        XHigh: 'gemini-helium-xhigh',
+      },
+      geminiWebMatchers: ['helium', 'fast', 'flash', 'efficient', '快速', '高效'],
+    },
     C: {
       z: 6,
       symbol: 'C',
@@ -291,12 +321,9 @@
   // Bottom-left Other models available in Antigravity
   const DEFAULT_OTHER_MODELS_ANTIGRAVITY = [
     { id: 'gemini-pro-orchestrator-neon', label: 'Orchestrator (Ne)' },
-    { id: 'gemini-pro-orchestrator-g1-pro', label: 'Orchestrator (Ar)' },
-    { id: 'gemini-3.8-flash-high', label: '3.8 Flash (High)' },
-    { id: 'gemini-3.8-flash-medium', label: '3.8 Flash (Med)' },
+    { id: 'gemini-pro-orchestrator', label: 'Orchestrator (C)' },
     { id: 'claude-sonnet-5-5-medium', label: 'Claude Sonnet 5.5' },
     { id: 'claude-opus-5-5-medium', label: 'Claude Opus 5.5' },
-    { id: 'gpt-oss-120b-medium', label: 'GPT-OSS 120B' },
   ];
 
   const ELEMENTS = RAW_ELEMENTS.map(([z, symbol, name, nameZh, row, col]) => {
@@ -756,6 +783,24 @@
       box-shadow: 0 0 6px rgba(254, 215, 170, 0.9);
     }
 
+    .gpt-tile[data-theme="gold"] {
+      background: #3e3314;
+      border: 1.5px solid #facc15;
+      color: #fefce8;
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.18);
+    }
+    .gpt-tile[data-theme="gold"]:hover {
+      background: #4f411a;
+      border-color: #fde047;
+    }
+    .gpt-tile[data-theme="gold"] .gpt-tile-z {
+      color: #fde047;
+    }
+    .gpt-tile[data-theme="gold"] .gpt-tile-dot {
+      background: #fef08a;
+      box-shadow: 0 0 6px rgba(254, 240, 138, 0.9);
+    }
+
     /* Footer: Older / Other Models */
     .gpt-footer {
       display: flex;
@@ -888,6 +933,11 @@
       border-color: #fb923c;
       color: #fff4ed;
     }
+    .gpt-pop-badge[data-theme="gold"] {
+      background: #3e3314;
+      border-color: #facc15;
+      color: #fefce8;
+    }
 
     .gpt-pop-badge-z {
       position: absolute;
@@ -989,6 +1039,11 @@
       border-color: rgba(251, 146, 60, 0.48);
       color: #ffedd5;
     }
+    .gpt-thinking-btn.is-active[data-theme="gold"] {
+      background: #524318;
+      border-color: rgba(250, 204, 21, 0.48);
+      color: #fef9c3;
+    }
   `;
 
   const SPARKLE_SVG = `
@@ -1047,6 +1102,7 @@
         olderModelId: init.olderModelId || null,
         thinkingBySymbol: {
           H: init.thinkingBySymbol?.H || 'Medium',
+          He: init.thinkingBySymbol?.He || 'High',
           C: init.thinkingBySymbol?.C || 'High',
           Ne: init.thinkingBySymbol?.Ne || 'High',
           Ar: init.thinkingBySymbol?.Ar || 'High',
@@ -1823,7 +1879,7 @@
 
   /**
    * Programmatically opens Gemini's native Material menu, matches the selected model
-   * (Hydrogen -> Hydrogen/Flash/Fast, Carbon -> Carbon/Pro/Advanced, Neon -> Neon/Thinking/Pro, Argon -> Argon/Thinking),
+   * (Hydrogen -> Hydrogen/Flash/Fast, Helium -> Helium/Fast/Flash, Carbon -> Carbon/Pro/Advanced, Neon -> Neon/Thinking/Pro, Argon -> Argon/Thinking),
    * clicks the option, and harvests any legacy/other models into the bottom bar.
    */
   async function syncWithNativeGeminiMenu(sel) {
@@ -1936,7 +1992,7 @@
     const savedState = stored[STORAGE_KEY] || {
       selectedType: 'element',
       selectedSymbol: 'H',
-      thinkingBySymbol: { H: 'Medium', C: 'High', Ne: 'High', Ar: 'High' },
+      thinkingBySymbol: { H: 'Medium', He: 'High', C: 'High', Ne: 'High', Ar: 'High' },
     };
 
     widget = new window.GeminiPeriodicTableWidget.PeriodicTableWidget({

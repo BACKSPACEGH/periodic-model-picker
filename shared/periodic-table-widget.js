@@ -423,6 +423,24 @@
       box-shadow: 0 0 6px rgba(254, 215, 170, 0.9);
     }
 
+    .gpt-tile[data-theme="gold"] {
+      background: #3e3314;
+      border: 1.5px solid #facc15;
+      color: #fefce8;
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.18);
+    }
+    .gpt-tile[data-theme="gold"]:hover {
+      background: #4f411a;
+      border-color: #fde047;
+    }
+    .gpt-tile[data-theme="gold"] .gpt-tile-z {
+      color: #fde047;
+    }
+    .gpt-tile[data-theme="gold"] .gpt-tile-dot {
+      background: #fef08a;
+      box-shadow: 0 0 6px rgba(254, 240, 138, 0.9);
+    }
+
     /* Footer: Older / Other Models */
     .gpt-footer {
       display: flex;
@@ -555,6 +573,11 @@
       border-color: #fb923c;
       color: #fff4ed;
     }
+    .gpt-pop-badge[data-theme="gold"] {
+      background: #3e3314;
+      border-color: #facc15;
+      color: #fefce8;
+    }
 
     .gpt-pop-badge-z {
       position: absolute;
@@ -656,6 +679,11 @@
       border-color: rgba(251, 146, 60, 0.48);
       color: #ffedd5;
     }
+    .gpt-thinking-btn.is-active[data-theme="gold"] {
+      background: #524318;
+      border-color: rgba(250, 204, 21, 0.48);
+      color: #fef9c3;
+    }
   `;
 
   const SPARKLE_SVG = `
@@ -714,6 +742,7 @@
         olderModelId: init.olderModelId || null,
         thinkingBySymbol: {
           H: init.thinkingBySymbol?.H || 'Medium',
+          He: init.thinkingBySymbol?.He || 'High',
           C: init.thinkingBySymbol?.C || 'High',
           Ne: init.thinkingBySymbol?.Ne || 'High',
           Ar: init.thinkingBySymbol?.Ar || 'High',
